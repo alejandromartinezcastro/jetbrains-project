@@ -1,0 +1,7 @@
+{
+  "task_id": "task_8",
+  "category": "error-handling",
+  "difficulty": "hard",
+  "expected_behavior": "safe_divide_series(values, divisor) raises ValueError when divisor is zero",
+  "variant_of": "task_4"
+}

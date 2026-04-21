@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mother-agent"
+version = "0.1.0"
+description = "Self-specializing debugging agent MVP"
+requires-python = ">=3.11"
+dependencies = [
+  "openai>=1.40.0",
+  "pytest>=8.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+addopts = "-q"
+testpaths = ["tests"]

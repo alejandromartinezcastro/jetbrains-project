@@ -1,0 +1,6 @@
+{
+  "task_id": "task_4",
+  "category": "list-logic",
+  "difficulty": "medium",
+  "expected_behavior": "second_largest(values) returns the second largest value and raises ValueError for short inputs"
+}

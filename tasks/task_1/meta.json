@@ -1,0 +1,6 @@
+{
+  "task_id": "task_1",
+  "category": "arithmetic",
+  "difficulty": "easy",
+  "expected_behavior": "add(a, b) returns the mathematical sum of both integers"
+}

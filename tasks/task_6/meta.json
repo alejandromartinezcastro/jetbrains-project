@@ -1,0 +1,7 @@
+{
+  "task_id": "task_6",
+  "category": "loop-boundary",
+  "difficulty": "medium",
+  "expected_behavior": "factorial(n) returns n! for non-negative integers",
+  "variant_of": "task_2"
+}

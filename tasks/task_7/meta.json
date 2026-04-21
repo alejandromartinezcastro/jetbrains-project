@@ -1,0 +1,7 @@
+{
+  "task_id": "task_7",
+  "category": "string-normalization",
+  "difficulty": "hard",
+  "expected_behavior": "is_palindrome(text) ignores whitespace and casing when checking palindrome",
+  "variant_of": "task_3"
+}

@@ -1,0 +1,6 @@
+{
+  "task_id": "task_2",
+  "category": "loop-boundary",
+  "difficulty": "easy",
+  "expected_behavior": "sum_inclusive(n) returns 0 + 1 + ... + n"
+}

@@ -1,0 +1,7 @@
+{
+  "task_id": "task_5",
+  "category": "arithmetic",
+  "difficulty": "medium",
+  "expected_behavior": "multiply(a, b) returns product of a and b",
+  "variant_of": "task_1"
+}
