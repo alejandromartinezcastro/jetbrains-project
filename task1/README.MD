@@ -222,7 +222,7 @@ project/
 ## How to Run
 
 ```bash
-# 0. Optional: load environment variables
+# 0. Load environment variables for real model-backed runs
 $env:OPENAI_API_KEY="your_api_key"
 $env:OPENAI_MODEL="gpt-4o-mini"
 
@@ -238,6 +238,78 @@ python -m adaptation.search --budget 30 --seed 42
 # 4. Analyze adaptation results (replace with printed search directory)
 python -m experiments.analyze --run-dir experiments/results/search_YYYYMMDD_HHMMSS
 ```
+
+Notes:
+
+- `OPENAI_API_KEY` is required for real OpenAI-backed agent runs.
+- `OPENAI_MODEL` can be set in the environment or passed explicitly with `--model`.
+- `python -m pytest -q` validates the repository code and test suite, but it does not by itself produce the final agent performance report.
+
+## Execution Model
+
+This project is a CLI experiment, not a web app or long-running API service.
+
+To "deploy" it in practice means:
+
+- Run it as a batch job from the command line
+- Store the generated run artifacts under `experiments/results/`
+- Compare `summary.json` and `search_report.json` across runs
+
+The main output of a run is not a server endpoint. It is the evaluation artifacts written to disk.
+
+## How to Interpret Results
+
+After running `execution.runner`, use `evaluation.evaluator` on the printed run directory.
+
+The most important file is:
+
+- `experiments/results/.../summary.json`
+
+Key fields:
+
+- `tasks_solved`: number of tasks solved successfully
+- `success_rate`: solved tasks divided by total tasks
+- `mean_steps`: average number of recorded trace events per episode
+- `mean_llm_calls`: average number of model calls per episode
+- `mean_runtime_sec`: average runtime per episode
+- `error_reduction_rate`: fraction of initially failing tasks that ended passing
+
+Interpretation:
+
+- Higher `tasks_solved` and `success_rate` are better.
+- Lower `mean_llm_calls` and `mean_steps` usually indicate a more efficient agent.
+- `error_reduction_rate` close to `1.0` means the agent is resolving most initially failing tasks.
+
+## Verified Local Results (2026-04-24)
+
+The following results were verified locally on April 24, 2026 in this repository using `OPENAI_MODEL=gpt-4o-mini`.
+
+Repository test suite:
+
+- `python -m pytest -q` -> `10/10` tests passed
+
+Real OpenAI-backed smoke runs with conservative limits:
+
+```bash
+$env:MAX_EDITS="1"
+$env:MAX_LLM_CALLS="1"
+$env:MAX_TOKENS_PER_CALL="300"
+$env:STEP_TIMEOUT_SEC="10"
+```
+
+Observed results:
+
+- Train split run: `4/6` tasks solved, `success_rate = 0.6667`
+- Holdout split run: `2/2` tasks solved, `success_rate = 1.0000`
+- Adaptation smoke run on a 2-task sample with `--budget 1` completed successfully end-to-end
+
+Generated artifacts from that verification:
+
+- `experiments/results/real_train_smoke/summary.json`
+- `experiments/results/real_holdout_smoke/summary.json`
+- `experiments/results/search_smoke/search_report.json`
+
+These numbers are run-dependent. They can change with a different model, API behavior, search budget, or per-episode limits.
 
 ## Expected Outcome
 
